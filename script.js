@@ -12,7 +12,7 @@
   };
 
   const DEFAULTS = {
-    date: todayISO(), customer: 'Customer Name',
+    date: todayISO(), invNo: '0001', customer: 'Customer Name',
     items: [
       { desc: 'A4 Vinyl Sticker', qty: 2, price: 50 },
       { desc: '  with Matte Finish', qty: 2, price: 10 }
@@ -57,7 +57,7 @@
   }
 
   /* ----- text inputs bound to state ----- */
-  const textFields = ['date', 'customer', 'note1', 'note2',
+  const textFields = ['date', 'invNo', 'customer', 'note1', 'note2',
     'sigText', 'sigCaption'];
   const numFields = ['delivery', 'dpCustom'];
 
@@ -134,14 +134,19 @@
   /* ----- render preview ----- */
   function update() {
     $('vDate').textContent = fmtDate(state.date);
+    $('vInvNo').textContent = state.invNo;
     $('vCustomer').textContent = state.customer;
 
     // items
+    let n = 0;
     $('vItems').innerHTML = state.items.map((it) => {
       const raw = String(it.desc || '');
       const sub = /^\s/.test(raw);
+      if (!sub) n++;
       const line = (it.qty || 0) * (it.price || 0);
-      return '<tr><td class="c-desc' + (sub ? ' sub' : '') + '">' + esc(raw.trim()) + '</td>' +
+      return '<tr class="' + (n % 2 === 0 ? 'alt' : '') + (sub ? ' sub-row' : '') + '">' +
+        '<td class="c-no">' + (sub ? '' : n) + '</td>' +
+        '<td class="c-desc' + (sub ? ' sub' : '') + '">' + esc(raw.trim()) + '</td>' +
         '<td class="c-qty">' + (it.qty || 0) + '</td>' +
         '<td class="c-price">' + money(it.price) + '</td>' +
         '<td class="c-total">' + money(line) + '</td></tr>';
@@ -151,6 +156,7 @@
     $('vNote2').innerHTML = noteHTML(state.note2);
     const pm = PAY_LABEL[state.payType];
     $('vPay').hidden = !pm;
+    $('vPayBar').classList.toggle('ghost', !pm);
     $('vQrCard').hidden = !pm;
     if (pm) {
       $('vPayMethod').textContent = pm;
@@ -160,6 +166,7 @@
     const t = totals();
     $('vTotal').textContent = money(t.total);
     $('vDp').textContent = money(t.dp);
+    $('vDpLabel').textContent = state.dpMode === 'half' ? '50% DOWNPAYMENT :' : 'DOWNPAYMENT :';
     $('vDel').textContent = money(t.delivery);
     $('vBal').textContent = money(t.balance);
 
@@ -236,4 +243,6 @@
   update();
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  // keep the preview scale right when the sheet height changes (items added, long notes)
+  if (window.ResizeObserver) new ResizeObserver(fit).observe($('invoice'));
 })();
