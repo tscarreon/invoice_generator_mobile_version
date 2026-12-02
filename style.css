@@ -1,0 +1,132 @@
+:root{
+  --accent:#1b8a4b;
+  --navy:#0b0b6b;
+  --gray:#eeede8;
+  --ink:#1a1a1a;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:#d9dbe0;color:var(--ink)}
+
+.app{display:flex;min-height:100vh;align-items:flex-start}
+
+/* ---------- form panel ---------- */
+.panel{width:340px;flex:0 0 340px;background:#fff;padding:18px;height:100vh;overflow-y:auto;position:sticky;top:0;border-right:1px solid #ccc}
+.panel h1{margin:0 0 2px;font-size:20px;color:var(--accent)}
+.hint{margin:0 0 14px;font-size:12px;color:#666}
+fieldset{border:1px solid #ddd;border-radius:8px;margin:0 0 12px;padding:10px 12px}
+legend{font-weight:600;font-size:13px;padding:0 6px;color:var(--navy)}
+label{display:block;font-size:12px;color:#444;margin:8px 0 0}
+input[type=text],input[type=number],input[type=date],select,textarea{
+  width:100%;margin-top:3px;padding:7px 8px;border:1px solid #bbb;border-radius:6px;font:inherit;font-size:13px}
+input[type=file]{margin-top:3px;font-size:12px;width:100%}
+textarea{resize:vertical}
+button{font:inherit;font-size:13px;border:0;border-radius:6px;padding:8px 12px;background:var(--accent);color:#fff;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+button.secondary{background:var(--navy)}
+button.danger{background:#666}
+button.link{background:none;color:var(--navy);padding:4px 0;text-decoration:underline;font-size:12px}
+.actions{display:flex;flex-direction:column;gap:8px;margin-bottom:30px}
+
+.item-row{display:grid;grid-template-columns:1fr 52px 74px 24px;gap:5px;margin-bottom:6px;align-items:center}
+.item-row input{margin:0;padding:6px;font-size:12px}
+.item-row .rm{padding:2px 0;background:#999;font-size:14px;line-height:1}
+.item-row.head{font-size:10px;color:#777;margin-bottom:2px}
+#addItem{margin-top:4px}
+
+/* ---------- stage ---------- */
+.stage{flex:1;min-width:0;padding:20px;display:flex;justify-content:center}
+.scaler{transform-origin:top left;width:794px}
+
+/* ---------- invoice (A4 @ 96dpi = 794 x 1123) ---------- */
+.invoice{
+  width:794px;min-height:1123px;background:#fff;position:relative;
+  box-shadow:0 4px 24px rgba(0,0,0,.25);
+  padding:46px 0 0;overflow:hidden;
+}
+.inv-head{display:flex;justify-content:space-between;align-items:flex-start;padding:0 34px 0 46px;height:150px}
+.inv-title{margin:0;font-family:'Anton',sans-serif;font-weight:400;font-size:44px;line-height:1;color:var(--accent);letter-spacing:.5px}
+.inv-contact{margin-top:6px;margin-left:3px;color:var(--navy);font-size:17px;line-height:1.5}
+
+.logo-wrap{width:390px;height:108px;display:flex;align-items:center;justify-content:flex-end;margin-top:-4px}
+.logo-wrap img{max-width:100%;max-height:100%;object-fit:contain}
+.text-logo{text-align:center}
+.tl-main{font-family:'Lobster',cursive;color:var(--accent);font-size:68px;line-height:1}
+.tl-sub{color:var(--navy);font-weight:700;letter-spacing:6px;font-size:17px;margin-top:2px}
+
+.rule{position:relative;height:1px;background:var(--accent);margin-top:10px}
+.gem{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block}
+.gem .g1{fill:var(--accent)} .gem .g2{fill:#fff} .gem .ln{stroke:var(--accent);stroke-width:1.5}
+
+.date-row{display:flex;justify-content:flex-end;gap:36px;padding-right:56px;margin-top:78px;font-size:17px;letter-spacing:.5px}
+.lbl-red{color:var(--accent);font-weight:700}
+
+.order-from{margin:68px 0 0 50px;display:flex;align-items:baseline;gap:12px}
+.of-lbl{font-weight:700;font-size:17px;letter-spacing:1px}
+.of-name{color:var(--navy);font-size:24px;letter-spacing:.5px}
+
+table.items{width:calc(100% - 92px);margin:30px 0 0 46px;border-collapse:collapse;font-size:16px;letter-spacing:.6px}
+.items thead th{background:var(--accent);color:#fff;font-weight:600;font-size:17px;height:44px;text-align:left;letter-spacing:1px}
+.items th.c-desc{padding-left:44px;width:52%}
+.items th.c-qty,.items td.c-qty{width:12%;text-align:center}
+.items th.c-price,.items td.c-price{width:16%;text-align:center}
+.items th.c-total,.items td.c-total{width:20%;text-align:center}
+.items tbody td{padding:4px 0;line-height:1.35;height:30px}
+.items tbody td.c-desc{padding-left:34px}
+.items tbody tr:first-child td{padding-top:14px}
+.items tbody td.c-desc.sub{padding-left:55px}
+.gray-bar{height:38px;background:var(--gray);margin:14px 0 0 66px;width:calc(100% - 132px)}
+
+.lower{display:flex;margin-top:90px;min-height:560px}
+.lower-left{width:44%;padding-left:46px;padding-bottom:36px;display:flex;flex-direction:column}
+.lower-right{width:56%;padding-top:0;position:relative}
+
+.notes p{margin:0 0 14px;font-weight:600;font-size:17px;line-height:1.1;letter-spacing:1px;max-width:300px}
+.notes b.r{color:var(--accent)}
+.pay-method{margin-top:6px;color:var(--accent);font-size:22px;line-height:1.2;letter-spacing:1px}
+
+[hidden]{display:none!important}
+.qr-card{margin-top:20px;width:300px;border-radius:12px;overflow:hidden;line-height:0;border:1px solid #d9d9d9}
+.qr-card img{width:100%;height:auto;display:block}
+
+
+.tot-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 46px 0 28px;white-space:nowrap}
+.tot-total{font-weight:600;font-size:18px;letter-spacing:1px;padding-top:18px;padding-bottom:18px;border-top:1px solid #eee}
+.tot-dp{font-weight:700;color:var(--accent);font-size:21px;margin-top:26px;padding-top:12px;padding-bottom:14px;border-bottom:7px solid #e8e8e8;letter-spacing:1px}
+.tot-del{background:var(--gray);margin-top:40px;height:42px;font-size:16px;letter-spacing:1px}
+.tot-bal{margin-top:40px;font-weight:700;color:var(--navy);font-size:24px;letter-spacing:1px}
+
+.sig{position:absolute;right:40px;bottom:24px;width:340px;text-align:center}
+.sig-art{height:66px;display:flex;align-items:flex-end;justify-content:center;font-family:'Mrs Saint Delafield',cursive;color:var(--navy);font-size:58px;line-height:1}
+.sig-art img{max-height:66px;max-width:260px}
+.sig-line{border-top:2px solid var(--navy)}
+.sig-cap{margin-top:6px;font-size:15px;letter-spacing:1px}
+
+/* fix totals layout nicety for right column positioning */
+.lower-right{padding-bottom:140px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .app{flex-direction:column}
+  .panel{width:100%;flex:none;height:auto;position:static}
+  .stage{padding:10px;width:100%;justify-content:flex-start}
+}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .no-print{display:none!important}
+  .app{display:block}
+  .stage{padding:0;display:block}
+  .scaler{transform:none!important;width:210mm;height:297mm!important}
+  .invoice{box-shadow:none;width:210mm;min-height:297mm;height:297mm;transform-origin:top left;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ---------- installed-app extras ---------- */
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.install{margin:0 0 12px;padding:10px 12px;border:1px dashed var(--accent);border-radius:8px}
+.install .note{margin:0;font-size:12px;color:#555;line-height:1.5}
+.note{font-size:11px;color:#666;margin:6px 0 4px;line-height:1.5}
+.jump{display:none;margin:0 0 12px;font-size:13px;color:var(--accent);font-weight:600}
+@media (max-width:1000px){.jump{display:inline-block}}
